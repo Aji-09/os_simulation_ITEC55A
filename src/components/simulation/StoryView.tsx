@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { scenario } from "../../data/scenarios";
 
 const person = (
@@ -8,7 +9,7 @@ const person = (
 );
 
 // One icon per OS term. Unknown terms fall back to a medical cross.
-const ICONS = {
+const ICONS: Record<string, ReactNode> = {
   "Process": person,
   "CPU": (
     <>

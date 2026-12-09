@@ -78,35 +78,6 @@
   gap: 12px;
 }
 
-.mode-indicator {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.mode-indicator.user {
-  background-color: rgba(6, 182, 212, 0.15);
-  color: var(--info);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-}
-
-.mode-indicator.kernel {
-  background-color: rgba(239, 68, 68, 0.15);
-  color: var(--danger);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
-.indicator-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: currentColor;
-}
-
 .theme-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -488,26 +459,12 @@ select, input[type="text"], input[type="number"] {
 
 .status-running { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
 .status-ready { background-color: rgba(59, 130, 246, 0.2); color: var(--primary); }
-.status-waiting { background-color: rgba(245, 158, 11, 0.2); color: var(--warning); }
 .status-terminated { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
 .status-new { background-color: rgba(148, 163, 184, 0.2); color: var(--text-muted); }
 
 .action-buttons {
   display: flex;
   gap: 6px;
-}
-
-.table-footer-controls {
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.table-footer-controls input {
-  width: 60px;
 }
 
 /* Ready Queue */
@@ -722,6 +679,20 @@ select, input[type="text"], input[type="number"] {
   transition: border-color 0.2s;
 }
 
+.process-list-item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.process-list-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .tree-node.selected {
   border-color: var(--primary);
   background-color: rgba(59, 130, 246, 0.15);
@@ -749,32 +720,6 @@ select, input[type="text"], input[type="number"] {
 
 .detail-item .label { color: var(--text-muted); }
 .detail-item .val { font-weight: 600; }
-
-.section-title {
-  font-size: 12px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 12px 0 8px;
-}
-
-.registers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.reg-box {
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  padding: 6px 8px;
-  display: flex;
-  flex-direction: column;
-}
-
-.reg-name { font-size: 10px; color: var(--text-muted); }
-.reg-val { font-family: monospace; font-size: 12px; font-weight: 700; color: var(--info); }
 
 /* Scenario Mapping */
 .mapping-grid {
@@ -822,27 +767,6 @@ select, input[type="text"], input[type="number"] {
 .mapping-desc {
   font-size: 12px;
   color: var(--text-muted);
-}
-
-.header-tabs {
-  display: flex;
-  gap: 6px;
-}
-
-.tab-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  padding: 4px 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-}
-
-.tab-btn.active {
-  color: var(--text-main);
-  border-bottom-color: var(--primary);
 }
 
 /* Light Mode Overrides & Elevation */

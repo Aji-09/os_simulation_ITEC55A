@@ -5,7 +5,6 @@ import { Header } from "./components/layout/Header";
 import { Sidebar } from "./components/layout/Sidebar";
 import { Dashboard } from "./components/dashboard/Dashboard";
 import { ProcessManager } from "./components/processes/ProcessManager";
-import { ThreadsManager } from "./components/threads/ThreadsManager";
 import { KernelPanel } from "./components/kernel/KernelPanel";
 import { StoryView } from "./components/simulation/StoryView";
 import "./App.css";
@@ -14,8 +13,6 @@ function MainContent({ activeTab }: { activeTab: string }) {
   switch (activeTab) {
     case "processes":
       return <ProcessManager />;
-    case "threads":
-      return <ThreadsManager />;
     case "kernel":
       return (
         <div className="page-content">

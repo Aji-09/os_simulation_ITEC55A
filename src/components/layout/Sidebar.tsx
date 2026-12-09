@@ -8,8 +8,7 @@ export function Sidebar({
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: "📊" },
     { id: "processes", label: "Processes", icon: "⚙️" },
-    { id: "threads", label: "Threads", icon: "🧵" },
-    { id: "kernel", label: "Kernel & Logs", icon: "🛡️" },
+    { id: "kernel", label: "Event Logs", icon: "📜" },
     { id: "story", label: "Scenario & Story", icon: "🏥" },
   ];
 

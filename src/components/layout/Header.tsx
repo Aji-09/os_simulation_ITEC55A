@@ -8,7 +8,7 @@ export function Header({ activeTab }: { activeTab: string }) {
   return (
     <header className="app-header">
       <div className="header-left">
-        <div><img src ="/logo.png" height = "50px" width ="50px"></img></div>
+        <div><img src="/logo.png" height="50px" width="50px" alt="Logo" /></div>
         <div className="header-titles">
           <h1>Operating System Simulation</h1>
           <span className="course-code">ITEC55A Final Project - FCFS, Round Robin Simulation</span>
@@ -30,11 +30,6 @@ export function Header({ activeTab }: { activeTab: string }) {
           <span className="theme-icon">{theme === "dark" ? "☀️" : "🌙"}</span>
           <span>{theme === "dark" ? "Light" : "Dark"}</span>
         </button>
-
-        <div className={`mode-indicator ${state.mode === "Kernel Mode" ? "kernel" : "user"}`}>
-          <span className="indicator-dot"></span>
-          <span>{state.mode}</span>
-        </div>
 
         <button
           className="btn-quick-step"

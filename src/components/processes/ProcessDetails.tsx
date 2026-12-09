@@ -1,18 +1,23 @@
 import type { ProcessRecord } from "../../types";
+import { formatNumber } from "../../utils/metrics";
 
 export function ProcessDetails({ process }: { process: ProcessRecord | null }) {
   if (!process) {
     return (
       <div className="card process-details-card">
         <div className="card-header">
-          <h3>Process Hardware Context (PCB)</h3>
+          <h3>Process Scheduling Details (PCB)</h3>
         </div>
         <div className="card-body">
-          <p className="empty-message">Select a process to view register and execution state.</p>
+          <p className="empty-message">Select a process to view its scheduling state and timings.</p>
         </div>
       </div>
     );
   }
+
+  const turnaroundTime = process.completionTime === null ? null : process.completionTime - process.arrivalTime;
+  const waitingTime = turnaroundTime === null ? null : turnaroundTime - process.burstTime;
+  const responseTime = process.firstStartTime === null ? null : process.firstStartTime - process.arrivalTime;
 
   return (
     <div className="card process-details-card">
@@ -27,12 +32,8 @@ export function ProcessDetails({ process }: { process: ProcessRecord | null }) {
             <span className="val">{process.pid}</span>
           </div>
           <div className="detail-item">
-            <span className="label">Parent PID:</span>
-            <span className="val">{process.parentPid ?? "None (Init)"}</span>
-          </div>
-          <div className="detail-item">
-            <span className="label">Priority:</span>
-            <span className="val">{process.priority}</span>
+            <span className="label">Arrival Time:</span>
+            <span className="val">{process.arrivalTime}t</span>
           </div>
           <div className="detail-item">
             <span className="label">Burst Time:</span>
@@ -46,33 +47,27 @@ export function ProcessDetails({ process }: { process: ProcessRecord | null }) {
             <span className="label">Executed:</span>
             <span className="val">{process.executedTime}t</span>
           </div>
-        </div>
-
-        <h4 className="section-title">CPU Registers (Saved Context)</h4>
-        <div className="registers-grid">
-          <div className="reg-box">
-            <span className="reg-name">Program Counter (PC)</span>
-            <span className="reg-val">0x{process.registers.programCounter.toString(16).padStart(4, "0")}</span>
+          <div className="detail-item">
+            <span className="label">First Start:</span>
+            <span className="val">{formatNumber(process.firstStartTime)}</span>
           </div>
-          <div className="reg-box">
-            <span className="reg-name">Accumulator (ACC)</span>
-            <span className="reg-val">{process.registers.accumulator}</span>
+          <div className="detail-item">
+            <span className="label">Completion:</span>
+            <span className="val">{formatNumber(process.completionTime)}</span>
           </div>
-          {process.registers.generalPurpose.map((r, i) => (
-            <div key={i} className="reg-box">
-              <span className="reg-name">R{i}</span>
-              <span className="reg-val">{r}</span>
-            </div>
-          ))}
+          <div className="detail-item">
+            <span className="label">Turnaround:</span>
+            <span className="val">{formatNumber(turnaroundTime)}</span>
+          </div>
+          <div className="detail-item">
+            <span className="label">Waiting:</span>
+            <span className="val">{formatNumber(waitingTime)}</span>
+          </div>
+          <div className="detail-item">
+            <span className="label">Response:</span>
+            <span className="val">{formatNumber(responseTime)}</span>
+          </div>
         </div>
-
-        <h4 className="section-title">Children & Threads</h4>
-        <p className="subtext">
-          Child PIDs: {process.childPids.length > 0 ? process.childPids.map(id => `P${id}`).join(", ") : "None"}
-        </p>
-        <p className="subtext">
-          Attached Threads: {process.threadIds.length > 0 ? process.threadIds.map(tid => `T${tid}`).join(", ") : "None"}
-        </p>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import { useSimulation } from "../../context/useSimulation";
 import type { SchedulingAlgorithm } from "../../types";
 
 export function SimulationControls() {
-  const { state, step, reset, setAlgorithm, yieldCPU } = useSimulation();
+  const { state, step, reset, setAlgorithm } = useSimulation();
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(1000); // ms per step
   const timerRef = useRef<number | null>(null);
@@ -59,14 +59,6 @@ export function SimulationControls() {
             }}
           >
             🔄 Reset
-          </button>
-
-          <button
-            className="btn btn-secondary"
-            onClick={() => yieldCPU()}
-            disabled={state.currentPid === null}
-          >
-            ✋ Yield CPU
           </button>
         </div>
 

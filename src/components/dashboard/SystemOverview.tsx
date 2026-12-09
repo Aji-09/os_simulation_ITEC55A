@@ -18,7 +18,9 @@ export function SystemOverview() {
         <span className={`stat-value ${state.currentPid ? "active" : "idle"}`}>
           {state.currentPid ? `P${state.currentPid} (${currentProcess?.name ?? "Process"})` : "Idle"}
         </span>
-        <span className="stat-sub">Mode: {state.mode}</span>
+        <span className="stat-sub">
+          {currentProcess ? `${currentProcess.remainingTime}t remaining` : "No process running"}
+        </span>
       </div>
 
       <div className="stat-card">

@@ -15,7 +15,7 @@ export function WhyExplainer() {
         </div>
         <div className="explanation-context">
           <div className="info-point">
-            <strong>Current State:</strong> {state.currentPid ? `P${state.currentPid} executing in ${state.mode}` : "CPU Idle"}
+            <strong>Current State:</strong> {state.currentPid ? `P${state.currentPid} executing on CPU` : "CPU Idle"}
           </div>
           <div className="info-point">
             <strong>Algorithm:</strong> {state.algorithm === "FCFS" ? "First-Come, First-Served non-preemptive selection" : `Round Robin with time slice = ${state.quantum}`}

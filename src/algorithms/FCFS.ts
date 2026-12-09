@@ -2,7 +2,6 @@ export interface SchedulingInput {
   pid: number;
   arrivalTime: number;
   burstTime: number;
-  priority?: number;
 }
 export interface ProcessMetrics {
   pid: number; arrivalTime: number; burstTime: number;

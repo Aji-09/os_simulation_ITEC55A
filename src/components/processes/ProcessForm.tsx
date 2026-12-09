@@ -6,8 +6,6 @@ export function ProcessForm() {
   const [name, setName] = useState("");
   const [arrivalTime, setArrivalTime] = useState(0);
   const [burstTime, setBurstTime] = useState(4);
-  const [priority, setPriority] = useState(1);
-  const [parentPid, setParentPid] = useState<number | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,8 +14,6 @@ export function ProcessForm() {
       name: name.trim() || `Process-${state.processes.length + 1}`,
       arrivalTime: Math.max(0, arrivalTime),
       burstTime,
-      priority,
-      parentPid,
     });
     setName("");
     setBurstTime(4);
@@ -58,33 +54,6 @@ export function ProcessForm() {
               value={burstTime}
               onChange={(e) => setBurstTime(Math.max(1, parseInt(e.target.value, 10) || 1))}
             />
-          </div>
-
-          <div className="form-group">
-            <label>Priority:</label>
-            <input
-              type="number"
-              min="1"
-              value={priority}
-              onChange={(e) => setPriority(parseInt(e.target.value, 10) || 1)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Parent Process (Optional):</label>
-            <select
-              value={parentPid ?? ""}
-              onChange={(e) => setParentPid(e.target.value ? Number(e.target.value) : null)}
-            >
-              <option value="">None (Root Process)</option>
-              {state.processes
-                .filter((p) => p.state !== "Terminated")
-                .map((p) => (
-                  <option key={p.pid} value={p.pid}>
-                    P{p.pid} ({p.name})
-                  </option>
-                ))}
-            </select>
           </div>
 
           <div className="form-actions">

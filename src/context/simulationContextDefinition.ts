@@ -7,11 +7,7 @@ export interface SimulationContextValue {
   metrics: ReturnType<Simulation["getMetrics"]>;
   historyTimes: number[];
   addProcess: (config: Omit<ProcessConfig, "pid">) => void;
-  terminateProcess: (pid: number) => void;
-  createThread: (pid: number, name?: string) => void;
-  joinThread: (tid: number) => void;
-  requestIO: (pid: number, duration: number) => void;
-  yieldCPU: () => void;
+  removeProcess: (pid: number) => void;
   setAlgorithm: (algorithm: SchedulingAlgorithm, quantum?: number) => void;
   step: () => void;
   reset: () => void;

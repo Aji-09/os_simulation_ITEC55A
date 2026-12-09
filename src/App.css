@@ -291,10 +291,34 @@
 /* Simulation Controls */
 .controls-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 16px;
+  padding: 0 16px;
+}
+
+/* Whatever follows the buttons (Algorithm and Speed) moves to the right */
+.controls-row > .button-group + * {
+  margin-left: auto;
+}
+
+.controls-row .setting-group {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .controls-row > .button-group,
+  .controls-row > .button-group + * {
+    width: 100%;
+    margin-left: 0;
+  }
+  .controls-row .setting-group {
+    width: 100%;
+  }
+  .controls-row .setting-group select {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 .button-group, .setting-group {
@@ -789,4 +813,145 @@ select, input[type="text"], input[type="number"] {
   font-style: italic;
   font-size: 13px;
   padding: 12px 0;
+}
+
+/* ===== Hospital theme additions: paste at the very END of App.css ===== */
+
+/* Header: clinical teal rule + red cross badge */
+.app-header {
+  border-bottom: 4px solid var(--primary);
+}
+
+.logo-badge {
+  position: relative;
+  background: var(--cross-red);
+  font-size: 0; /* hides the old letters/emoji inside the badge */
+}
+
+.logo-badge::before,
+.logo-badge::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.logo-badge::before { width: 22px; height: 7px; }
+.logo-badge::after  { width: 7px;  height: 22px; }
+
+.health-scenario-tag {
+  background-color: rgba(47, 180, 124, 0.15);
+}
+
+/* Cards and stat cards: teal top accent like a patient chart */
+.card,
+.stat-card {
+  border-top: 3px solid var(--primary);
+}
+
+.card-header h3 {
+  font-weight: 700;
+}
+
+.data-table th {
+  background-color: var(--bg-tertiary);
+  color: var(--text-main);
+}
+
+/* Active nav, queue, selected states in teal */
+.nav-item.active { background-color: var(--primary); }
+.row-active { background-color: rgba(27, 142, 152, 0.12); }
+.explanation-callout { background-color: rgba(27, 142, 152, 0.12); }
+.os-badge { background-color: rgba(27, 142, 152, 0.18); }
+
+[data-theme="light"] .data-table th { color: #12343b; }
+[data-theme="light"] .row-active,
+[data-theme="light"] .explanation-callout { background-color: #ddedef; }
+[data-theme="light"] .health-scenario-tag {
+  background-color: #e3f3e9;
+  color: #1b7a46;
+  border-color: #b9dfc9;
+}
+[data-theme="light"] .story-badge { background-color: #e3f3e9; color: #1b7a46; }
+[data-theme="light"] .os-badge { background-color: #ddedef; color: #0b6e75; }
+
+/* Easier tapping */
+.btn, .theme-toggle-btn, .btn-quick-step, .nav-item, select {
+  min-height: 40px;
+}
+.btn-sm { min-height: 32px; }
+
+/* Phones: sidebar becomes a tab row, header wraps */
+@media (max-width: 700px) {
+  .app-header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .header-center { order: 3; width: 100%; }
+  .app-body { flex-direction: column; }
+  .app-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .sidebar-nav { flex-direction: row; gap: 4px; }
+  .nav-item { flex: 1; justify-content: center; text-align: center; padding: 8px 4px; font-size: 12px; }
+  .main-content { padding: 14px; }
+  .two-column, .manager-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Story view cards: paste at the END of App.css ===== */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.story-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.story-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  background-color: var(--bg-tertiary);
+  margin-bottom: 6px;
+}
+
+.story-os-label {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.story-entity {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.story-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
 }

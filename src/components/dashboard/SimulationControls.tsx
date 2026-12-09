@@ -33,22 +33,43 @@ export function SimulationControls() {
 
   return (
     <div className="card simulation-controls-card">
-      <div className="controls-row">
+      <div className="controls-row" style={{ padding: "20px 24px" }}>
         <div className="button-group">
           <button
             className="btn btn-primary"
             onClick={() => step()}
             disabled={state.isComplete || isRunning}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            ⏭ Step
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+            Step
           </button>
 
           <button
             className={`btn ${isRunning ? "btn-warning" : "btn-success"}`}
             onClick={() => setIsPlaying(!isRunning)}
             disabled={state.isComplete}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            {isRunning ? "⏸ Pause" : "▶ Play"}
+            {isRunning ? (
+              <>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                Pause
+              </>
+            ) : (
+              <>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Play
+              </>
+            )}
           </button>
 
           <button
@@ -57,8 +78,12 @@ export function SimulationControls() {
               setIsPlaying(false);
               reset();
             }}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            🔄 Reset
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.73-5.73"></path>
+            </svg>
+            Reset
           </button>
         </div>
 
